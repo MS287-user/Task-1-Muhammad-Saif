@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUXORA — Find Clothes That Match Your Style</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <!-- ANNOUNCEMENT BAR -->
+    <div id="announce-bar">
+      Sign up and get 20% off your first order.
+      <a href="#newsletter">&nbsp;Sign Up Now</a>
+      <button id="announce-close" aria-label="Close announcement">✕</button>
+    </div>
+
+    <!-- NAVBAR -->
+    <header id="navbar">
+      <div class="container">
+        <div class="nav-inner">
+          <!-- Hamburger (mobile) -->
+          <button
+            class="hamburger"
+            id="hamburger"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+
+          <!-- Logo -->
+          <a href="#" class="nav-logo">LUXO<span>RA</span></a>
+
+          <!-- Desktop nav links -->
+          <nav aria-label="Primary navigation">
+            <ul class="nav-links">
+              <li>
+                <a href="#">Shop <span class="nav-arrow">▾</span></a>
+                <div class="nav-dropdown">
+                  <a href="#">New Arrivals</a>
+                  <a href="#">Top Selling</a>
+                  <a href="#">All Products</a>
+                </div>
+              </li>
+              <li><a href="#top-selling">On Sale</a></li>
+              <li><a href="#new-arrivals">New Arrivals</a></li>
+              <li><a href="#brands">Brands</a></li>
+            </ul>
+          </nav>
+
+          <!-- Desktop search -->
+          <!-- <div class="nav-search-wrap">
+            <div class="nav-search-inner">
+              <span class="nav-search-icon">🔍</span>
+              <input
+                type="text"
+                placeholder="Search for products..."
+                aria-label="Search products"
+              />
+            </div>
+          </div> -->
+
+          <!-- Nav icons -->
+          <div class="nav-actions">
+            <button
+              class="nav-icon-btn"
+              id="search-toggle"
+              aria-label="Toggle search"
+            >
+              🔍
+            </button>
+            <button class="nav-icon-btn" id="cart-btn" aria-label="Open cart">
+              🛒
+              <span class="cart-count" id="cart-count">0</span>
+            </button>
+            <button class="nav-icon-btn" aria-label="Account">👤</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SEARCH MODAL -->
+    <div id="search-modal-overlay" aria-hidden="true"></div>
+
+    <div id="search-modal" role="dialog" aria-label="Search" aria-modal="true">
+      <div class="search-modal-top">
+        <span class="search-modal-label">Search Products</span>
+        <button
+          class="search-modal-close"
+          id="search-modal-close"
+          aria-label="Close search"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="search-modal-input-wrap">
+        <span class="search-modal-icon">🔍</span>
+        <input
+          type="search"
+          id="search-modal-input"
+          placeholder="Search for T-shirts, jeans, dresses..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button
+          class="search-modal-clear"
+          id="search-clear-btn"
+          aria-label="Clear search"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Live results preview -->
+      <div class="search-results-preview" id="search-results-preview">
+        <div class="search-results-label">Results</div>
+        <div id="search-results-list"></div>
+      </div>
+
+      <!-- Trending hints -->
+      <div class="search-modal-hints" id="search-hints">
+        <div class="search-hints-label">Trending Searches</div>
+        <div class="search-hints-tags">
+          <button class="search-hint-tag">T-Shirts</button>
+          <button class="search-hint-tag">Jeans</button>
+          <button class="search-hint-tag">Formal Wear</button>
+          <button class="search-hint-tag">Casual</button>
+          <button class="search-hint-tag">Summer Sale</button>
+          <button class="search-hint-tag">New Arrivals</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mob-menu" role="dialog" aria-label="Mobile menu">
+      <button class="mob-close" id="mob-close" aria-label="Close menu">
+        ✕
+      </button>
+      <div class="mob-menu-logo">LUXO<span>RA</span></div>
+      <nav>
+        <ul class="mob-nav-items">
+          <li class="mob-nav-item" onclick="closeMobMenu()">
+            <a href="#new-arrivals" style="width: 100%; display: block"
+              >New Arrivals</a
+            >
+            <span>›</span>
+          </li>
+          <li class="mob-nav-item" onclick="closeMobMenu()">
+            <a href="#top-selling" style="width: 100%; display: block"
+              >On Sale</a
+            >
+            <span>›</span>
+          </li>
+          <li class="mob-nav-item" onclick="closeMobMenu()">
+            <a href="#brands" style="width: 100%; display: block">Brands</a>
+            <span>›</span>
+          </li>
+          <li class="mob-nav-item" onclick="closeMobMenu()">
+            <a href="#styles" style="width: 100%; display: block"
+              >Browse Styles</a
+            >
+            <span>›</span>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay"></div>
+
+    <!-- Cart Drawer -->
+    <aside id="cart-drawer" aria-label="Shopping cart">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="cart-close" id="cart-close">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items-list">
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛍️</div>
+          <p>Your cart is empty.<br />Start shopping!</p>
+        </div>
+      </div>
+      <div class="cart-footer" id="cart-footer" style="display: none">
+        <div class="cart-subtotal">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-val">$0.00</span>
+        </div>
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cart-total-val">$0.00</strong>
+        </div>
+        <button class="btn btn-black">Checkout</button>
+        <button
+          class="btn btn-outline"
+          style="width: 100%"
+          onclick="closeCart()"
+        >
+          Continue Shopping
+        </button>
+      </div>
+    </aside>
+
+    <!-- HERO -->
+    <main>
+      <section id="hero" aria-label="Hero">
+        <div class="container">
+          <div class="hero-inner">
+            <div class="hero-content reveal">
+              <h1 class="hero-title">FIND CLOTHES THAT MATCH YOUR STYLE</h1>
+              <p class="hero-desc">
+                Browse through our diverse range of meticulously crafted
+                garments, designed to bring out your individuality and cater to
+                your sense of style.
+              </p>
+              <div class="hero-cta-row">
+                <a href="#new-arrivals" class="btn btn-black">Shop Now</a>
+                <a href="#styles" class="btn btn-outline">Browse Styles</a>
+              </div>
+              <div class="hero-stats">
+                <div class="hero-stat-row">
+                  <div class="stat-item">
+                    <div class="stat-num">200+</div>
+                    <div class="stat-label">International<br />Brands</div>
+                  </div>
+                  <div class="hero-stat-divider"></div>
+                  <div class="stat-item">
+                    <div class="stat-num">2,000+</div>
+                    <div class="stat-label">High-Quality<br />Products</div>
+                  </div>
+                  <div class="hero-stat-divider"></div>
+                  <div class="stat-item">
+                    <div class="stat-num">30,000+</div>
+                    <div class="stat-label">Happy<br />Customers</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&h=900&fit=crop&q=80"
+                alt="Fashion hero — two models wearing stylish outfits"
+              />
+              <span class="hero-star hero-star-1" aria-hidden="true">✦</span>
+              <span class="hero-star hero-star-2" aria-hidden="true">✦</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BRANDS MARQUEE -->
+      <section id="brands" aria-label="Partner brands">
+        <div class="marquee-track" aria-hidden="true">
+          <!-- duplicated for seamless loop -->
+          <span class="brand-item">VERSACE</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">ZARA</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">GUCCI</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">PRADA</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">CALVIN KLEIN</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">ARMANI</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">DIOR</span>
+          <span class="brand-dot"></span>
+          <!-- repeat -->
+          <span class="brand-item">VERSACE</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">ZARA</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">GUCCI</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">PRADA</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">CALVIN KLEIN</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">ARMANI</span>
+          <span class="brand-dot"></span>
+          <span class="brand-item">DIOR</span>
+          <span class="brand-dot"></span>
+        </div>
+      </section>
+
+      <!-- NEW ARRIVALS -->
+      <section id="new-arrivals" aria-labelledby="arrivals-title">
+        <div class="container">
+          <div class="sec-header reveal">
+            <h2 class="section-title" id="arrivals-title">New Arrivals</h2>
+            <a href="#">View All</a>
+          </div>
+
+          <div class="products-grid" id="arrivals-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TOP SELLING -->
+      <section id="top-selling" aria-labelledby="selling-title">
+        <div class="container">
+          <div class="sec-header reveal">
+            <h2 class="section-title" id="selling-title">Top Selling</h2>
+            <a href="#">View All</a>
+          </div>
+
+          <div class="products-grid" id="selling-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- BROWSE BY STYLE -->
+      <section id="styles" aria-labelledby="styles-title">
+        <div class="container">
+          <h2
+            class="section-title reveal"
+            id="styles-title"
+            style="text-align: center; margin-bottom: 32px"
+          >
+            BROWSE BY DRESS STYLE
+          </h2>
+
+          <div class="styles-grid">
+            <div class="style-item tall reveal">
+              <img
+                src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&h=700&fit=crop&q=80"
+                alt="Casual style clothing"
+              />
+              <div class="style-overlay">
+                <span class="style-name">Casual</span>
+              </div>
+            </div>
+            <div class="style-item reveal rev-d1">
+              <img
+                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&h=400&fit=crop&q=80"
+                alt="Formal business attire"
+              />
+              <div class="style-overlay">
+                <span class="style-name">Formal</span>
+              </div>
+            </div>
+            <div class="style-item reveal rev-d2">
+              <img
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&h=400&fit=crop&q=80"
+                alt="Party evening wear"
+              />
+              <div class="style-overlay">
+                <span class="style-name">Party</span>
+              </div>
+            </div>
+            <div class="style-item reveal rev-d3">
+              <img
+                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop&q=80"
+                alt="Gym activewear"
+              />
+              <div class="style-overlay">
+                <span class="style-name">Gym</span>
+              </div>
+            </div>
+            <div class="style-item reveal rev-d4">
+              <img
+                src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&h=400&fit=crop&q=80"
+                alt="Street style fashion"
+              />
+              <div class="style-overlay">
+                <span class="style-name">Street</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section id="testimonials" aria-labelledby="testi-title">
+        <div class="container">
+          <div class="testi-header">
+            <h2 class="section-title reveal" id="testi-title">
+              OUR HAPPY CUSTOMERS
+            </h2>
+            <div class="testi-nav" aria-label="Testimonial navigation">
+              <button
+                class="testi-btn"
+                id="testi-prev"
+                aria-label="Previous review"
+              >
+                ←
+              </button>
+              <button
+                class="testi-btn"
+                id="testi-next"
+                aria-label="Next review"
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          <div class="testi-track-wrap">
+            <div class="testi-track" id="testi-track">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section id="newsletter" aria-label="Newsletter signup">
+        <div class="container">
+          <div class="newsletter-inner reveal">
+            <h2>STAY UP TO DATE ABOUT OUR LATEST OFFERS</h2>
+            <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+              <div class="newsletter-input-wrap">
+                <span class="newsletter-icon">✉️</span>
+                <input
+                  type="email"
+                  placeholder="Enter your email address"
+                  required
+                  aria-label="Email address for newsletter"
+                />
+              </div>
+              <button type="submit" class="btn btn-mocha">
+                Subscribe to Newsletter
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <div class="footer-logo">LUXO<span>RA</span></div>
+            <p class="footer-desc">
+              We have clothes that suit your style and which you're proud to
+              wear. From women to men.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+              <a href="#" class="social-btn" aria-label="Facebook">f</a>
+              <a href="#" class="social-btn" aria-label="Instagram">◎</a>
+              <a href="#" class="social-btn" aria-label="Github">◆</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Features</a></li>
+              <li><a href="#">Works</a></li>
+              <li><a href="#">Career</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Help</h4>
+            <ul>
+              <li><a href="#">Customer Support</a></li>
+              <li><a href="#">Delivery Details</a></li>
+              <li><a href="#">Terms &amp; Conditions</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>FAQ</h4>
+            <ul>
+              <li><a href="#">Account</a></li>
+              <li><a href="#">Manage Deliveries</a></li>
+              <li><a href="#">Orders</a></li>
+              <li><a href="#">Payments</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">LUXORA © 2026. All Rights Reserved.</p>
+          <div class="payment-methods" aria-label="Accepted payment methods">
+            <span class="payment-chip">VISA</span>
+            <span class="payment-chip">MASTERCARD</span>
+            <span class="payment-chip">PAYPAL</span>
+            <span class="payment-chip">APPLE PAY</span>
+            <span class="payment-chip">G PAY</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
